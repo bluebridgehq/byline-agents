@@ -1,0 +1,62 @@
+{
+  "name": "byline-agent",
+  "description": "Byline demo agent backed by a Concordium-verified human",
+  "url": "https://raw.githubusercontent.com/bluebridgehq/byline-agents/main/byline-agent.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9VxpeoFM1HvSeQCfY9",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4STiUSkziZRPMAon9qNE9rnVe26tzdTb9GuUZoFB1M4mLisqZa"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4STiUSkziZRPMAon9qNE9rnVe26tzdTb9GuUZoFB1M4mLisqZa",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "externalReference": {
+            "kind": "Cis8",
+            "namespace": "byline:git-ssh",
+            "identifier": "28269cbe8b02dbe627fdab4f106854f290a9b66391090abc118fbe6fb1c98e61",
+            "contractAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "services": {
+            "github": "https://github.com/byline-agent"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9VxpeoFM1HvSeQCfY9",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "registrations": [
+    {
+      "agentId": 1646,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}
